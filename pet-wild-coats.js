@@ -104,5 +104,5 @@ const wildCoats=(()=>{
         {light:'M125 153L235 173L232 180L124 160Z',dark:'M124 166L232 186L231 193L123 173Z'}]}
     };
   }
-  return {turtle,monkey,parrot,giraffe:forestCoat('Honey gold'),tiger:forestCoat('Orange'),leopard:forestCoat('Golden'),elephant:forestCoat('Grey')};
+  return {turtle,monkey,parrot,lion:forestCoat('Golden mane'),giraffe:forestCoat('Honey gold'),tiger:forestCoat('Orange'),leopard:forestCoat('Golden'),elephant:forestCoat('Grey')};
 })();

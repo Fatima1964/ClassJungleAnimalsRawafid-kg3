@@ -297,3 +297,15 @@ dialog::backdrop{background:#203a2f58;backdrop-filter:blur(3px)}.dialog-head{dis
 }
 
 .pet-summary .pet-look-name {font-weight:800;color:var(--green);}
+
+/* Keep the giraffe grounded while leaving space for its head. */
+.hero-art, .room-stage { container-type: size; }
+.hero-pet:has([data-species="giraffe"]) {
+  width: min(32%, 85cqh);
+}
+.room-pet:has([data-species="giraffe"]) {
+  width: min(calc(var(--w) * 1.35), calc(50cqh - 1rem));
+}
+@media (max-width: 650px) {
+  .hero-pet:has([data-species="giraffe"]) { width: min(64%, 85cqh); }
+}

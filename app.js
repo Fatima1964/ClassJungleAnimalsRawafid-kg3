@@ -92,7 +92,7 @@ function go(v){
 }
 function hero(c) {
   const chosenPets=c.students.filter(Club.petOf);
-  const featured=chosenPets.length && !c.demo ? chosenPets : [{species:'tiger',coat:0},{species:'giraffe',coat:0}];
+  const featured=chosenPets.length && !c.demo ? chosenPets : [{species:'lion',coat:0},{species:'giraffe',coat:0}];
   const roomArt = featured.slice(0,2).map((student,index) =>
     '<div class="hero-pet hp-'+index+'">'+kitten(student)+'</div>'
   ).join('');
