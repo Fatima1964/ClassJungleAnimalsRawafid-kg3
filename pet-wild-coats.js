@@ -92,5 +92,17 @@ const wildCoats=(()=>{
       ]
     }
   };
-  return {turtle,monkey,parrot};
+  function forestCoat(classic){
+    const flecks = spots([[175,175,5],[184,186,4],[167,192,4],[211,201,5],[222,211,4]]);
+    return {
+      paletteNames:[classic,'Copper','Honey','Silver','Midnight','Cream'],
+      markingNames:['Classic','Light flecks','Dark flecks','Pale band','Dark band','Double band'],
+      palettes:monkey.palettes,
+      anatomy:{accent:'',protect:'',marks:[null,{light:flecks},{dark:flecks},
+        {light:'M125 153L235 173L232 180L124 160Z'},
+        {dark:'M124 166L232 186L231 193L123 173Z'},
+        {light:'M125 153L235 173L232 180L124 160Z',dark:'M124 166L232 186L231 193L123 173Z'}]}
+    };
+  }
+  return {turtle,monkey,parrot,tiger:forestCoat('Orange'),leopard:forestCoat('Golden'),elephant:forestCoat('Grey')};
 })();

@@ -7,7 +7,7 @@ const Club = (() => {
     {name:'Ready', icon:'check', msg:'Settled and ready to learn.'},
     {name:'Shining', icon:'sparkle', msg:'Showing kindness and effort.'}
   ];
-  const species = {monkey:'Monkey', parrot:'Parrot', turtle:'River turtle'};
+  const species = {tiger:'Tiger', leopard:'Leopard', elephant:'Elephant', monkey:'Monkey', parrot:'Parrot', turtle:'River turtle'};
   const meals = [
     {id:'orchard', name:'Orchard fruit basket', servings:2, price:5},
     {id:'kibble', name:'Forest snacks', servings:1, price:2},
@@ -112,7 +112,7 @@ const Club = (() => {
   function initial(){
     const c=classroom('KG3',['Maya','Omar','Lina','Adam','Noor','Zayd'],true);
     const levels=[4,3,3,2,4,3],points=[8,5,6,4,7,5];
-    c.students.forEach((s,i)=>{s.mood=levels[i];s.points=points[i];s.species=['monkey','parrot','turtle','monkey','turtle','parrot'][i];});c.points=8;
+    c.students.forEach((s,i)=>{s.mood=levels[i];s.points=points[i];s.species=['tiger','elephant','leopard','monkey','parrot','turtle'][i];});c.points=8;
     return normalizeLooks({version:1,active:c.id,classes:[c],motion:true});
   }
   function mood(s,next){
