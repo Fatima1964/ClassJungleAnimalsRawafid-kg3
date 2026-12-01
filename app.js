@@ -251,7 +251,6 @@ function render(){
  $('#content').innerHTML=(view==='board'?board(c):view==='room'?room(c):view==='noise'?NoiseMeter.page(c):shop(c))+
  '<footer><span>'+ic('paw',15)+'KG3 Jungle Animals</span><button data-action="classes">'+escapeHtml(c.name)+(c.demo?' · Demo class':'')+'</button></footer>';
  if(view==='shop' && document.body.classList.contains('projector'))$('#content').insertAdjacentHTML('afterbegin',btn('fullscreen','Exit projector','full','btn quiet'));
- PetArt.paint($('#content'));
  if(view==='noise')NoiseMeter.paint();
  updateTurnClock();
 }
@@ -308,7 +307,7 @@ function lookPicker(s){
 }
 function refreshLookPicker(selector){
  const scroll=dlg.scrollTop;
- dlg.innerHTML=modalContent();PetArt.paint(dlg);dlg.scrollTop=scroll;
+ dlg.innerHTML=modalContent();dlg.scrollTop=scroll;
  dlg.querySelector(selector)?.focus({preventScroll:true});
 }
 function decorDialog(c){
@@ -438,7 +437,7 @@ function modalContent(){
 }
 function openModal(m,id=''){
  if(!dlg.open){const b=document.activeElement;returnFocus=b?.dataset.action?{action:b.dataset.action,id:b.dataset.id}:null;}
- modal=m;modalId=id;dlg.innerHTML=modalContent();PetArt.paint(dlg);dlg.scrollTop=0;
+ modal=m;modalId=id;dlg.innerHTML=modalContent();dlg.scrollTop=0;
  if(!dlg.open)dlg.showModal();
  dlg.querySelector('h2').setAttribute('tabindex','-1');dlg.querySelector('h2').focus({preventScroll:true});
 }
@@ -446,7 +445,7 @@ function closeModal(){if(dlg.open)dlg.close();modal='';modalId='';}
 dlg.addEventListener('close',()=>{if(dlg.open)return;modal='';modalId='';if(returnFocus){focusAttr(returnFocus.action,returnFocus.id);returnFocus=null;}});
 dlg.addEventListener('click',ev=>{if(ev.target===dlg){const r=dlg.getBoundingClientRect();if(ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom)closeModal();}});
 function updateUi(action,id){
- const scroll=dlg.scrollTop;render();if(dlg.open){dlg.innerHTML=modalContent();PetArt.paint(dlg);dlg.scrollTop=scroll;}
+ const scroll=dlg.scrollTop;render();if(dlg.open){dlg.innerHTML=modalContent();dlg.scrollTop=scroll;}
  if(action){const root=dlg.open?dlg:document;const els=[...root.querySelectorAll('[data-action="'+action+'"]')];(els.find(b=>(!id||b.dataset.id===id)&&!b.disabled)||els.find(b=>!b.disabled))?.focus({preventScroll:true});}
 }
 // Resolve the same classroom and student against the latest saved balances.
