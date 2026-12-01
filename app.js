@@ -92,7 +92,7 @@ function go(v){
 }
 function hero(c) {
   const chosenPets=c.students.filter(Club.petOf);
-  const featured=chosenPets.length && !c.demo ? chosenPets : [{species:'tiger',coat:0},{species:'elephant',coat:0}];
+  const featured=chosenPets.length && !c.demo ? chosenPets : [{species:'tiger',coat:0},{species:'giraffe',coat:0}];
   const roomArt = featured.slice(0,2).map((student,index) =>
     '<div class="hero-pet hp-'+index+'">'+kitten(student)+'</div>'
   ).join('');
@@ -186,7 +186,7 @@ function room(c){
  const backToShop=visit?btn('kitten-shop','Back to shop','gift','btn light'):'';
  const tools=turns&&visit?'<span id="turn-time" aria-label="Shopping time left"></span>'+btn('turn-done','Finish turn','check','btn light'):btn('decor','Room toys','palette','btn light')+btn('food-shop','Food pantry','food','btn primary');
  return '<section><div class="page-head"><div><div class="context">'+ic('school',17)+escapeHtml(c.name)+'</div><h1>Jungle room</h1><p>Visit a pet or share a meal with the whole group.</p></div><div class="actions">'+backToShop+tools+'</div></div>'+
- '<div class="room-stage room-'+mood.tone+(full?' full-room':'')+'"><picture><source media="(max-width:650px)" srcset="assets/room-mobile.webp"><img class="room-bg" src="assets/room.webp" alt="Sunny jungle room with a woven bed, climbing tower, and peach rug."></picture><div class="room-glow"></div><div class="room-status">'+ic(mood.icon,17)+mood.name+'</div>'+
+ '<div class="room-stage room-'+mood.tone+(full?' full-room':'')+'"><picture><source media="(max-width:650px)" srcset="assets/room-mobile.webp"><img class="room-bg" src="assets/room.webp" alt="A sunlit jungle clearing framed by vines and tropical leaves, with a waterfall beyond the trees."></picture><div class="room-glow"></div><div class="room-status">'+ic(mood.icon,17)+mood.name+'</div>'+
  c.placed.map(id=>'<img class="room-decor decor-'+id+'" alt="'+Club.items.find(x=>x.id===id).name+'" src="assets/decor-'+id+'.webp">').join('')+
  group.map((s,i)=>{
    const [x,y,w]=spots.get(s.id);
