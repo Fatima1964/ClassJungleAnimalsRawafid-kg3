@@ -309,3 +309,20 @@ dialog::backdrop{background:#203a2f58;backdrop-filter:blur(3px)}.dialog-head{dis
 @media (max-width: 650px) {
   .hero-pet:has([data-species="giraffe"]) { width: min(64%, 85cqh); }
 }
+
+
+/* Safari expedition visual identity */
+:root{--ink:#243b28;--muted:#53644b;--green:#346c37;--dark:#193d27;--line:#d8d7b6;--paper:#f5f0dc;--mint:#e5edce;--gold:#a56a20}
+body{background:radial-gradient(ellipse at 90% 0,#e1e9bd,transparent 45%),#f5f0dc}
+.top{background:#193d27;border-bottom:4px solid #c99949}.brand,.top .nav-btn,.top .class-switch,.top .round{color:#fff8df}.top .nav-btn.active,.top .nav-btn:hover{background:#426d37;color:#fff8df}.top .class-switch,.top .round{background:#294e32;border-color:#64824b}
+.hero{min-height:390px;border:0;border-radius:34px;background:#173e2b;box-shadow:0 9px 24px #253c3526}
+.hero-art{width:100%;border-radius:0;container-type:normal}.hero-image{background-position:center 58%;filter:saturate(1.2)}
+.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#123723 0%,#123723f5 25%,#123723b0 43%,transparent 72%);pointer-events:none}
+.hero-content{width:56%;padding:36px clamp(22px,4vw,58px);z-index:3}.hero h1{color:#fff5cf;font-size:clamp(2.4rem,5vw,4.4rem);letter-spacing:-.04em;text-shadow:0 3px 0 #173523}.hero p,.hero .date{color:#fff4d7}.expedition-label{display:inline-block;margin-top:18px;color:#f4cf75;font-weight:900;letter-spacing:.08em;font-size:.8rem;text-transform:uppercase}
+.hero .btn.primary{background:linear-gradient(#f2cb79,#c88e3d);color:#38260f;border:2px solid #9d6429;border-radius:13px;box-shadow:0 5px 0 #69451e;padding:14px 24px}
+.hero-pet{z-index:2;animation:safari-sway 4s ease-in-out infinite}.hp-0{left:69%;width:29%;bottom:0}.hp-1{left:87%;bottom:4%;width:27%;animation-delay:-2s}.hero-pet:has([data-species="giraffe"]){width:29%}
+@keyframes safari-sway{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.student-card{background:#fff9e7;border:1px solid #d9cda3;border-radius:24px;box-shadow:0 4px 0 #e2d5ad}.portrait{border-radius:45% 45% 24% 24%;background:radial-gradient(ellipse at 50% 80%,#c5d99b,#e8edcb 70%)}.section-head h2,.page-head h1{color:#264b2d}.btn.light,.select-wrap{background:#fff9e7;border-color:#d6c79c}.btn.primary,.award-point{background:#346c37;color:#fff}.class-points,dialog{background:#fff9e7}.room-stage{border-radius:30px}.product-card{background:#fff9e7;border-color:#d6c79c}
+@media(max-width:650px){.hero{min-height:440px;align-items:flex-start}.hero-content{width:100%;padding:22px;}.hero h1{font-size:2.5rem;max-width:95%}.hero-art{width:100%;height:100%;top:0}.hero-art:after{background:linear-gradient(180deg,#123723f5 0%,#123723d9 38%,transparent 72%)}.hp-0{left:35%;width:45%;bottom:0}.hp-1{left:73%;width:44%;bottom:0}.hero-pet:has([data-species="giraffe"]){width:44%}}
+.projector .hero{min-height:105px}.projector .hero-content{padding:12px 25px}.projector .hero h1{font-size:2rem}.projector .expedition-label{display:none}
+@media(prefers-reduced-motion:reduce){.hero-pet{animation:none}}.no-motion .hero-pet{animation:none}
