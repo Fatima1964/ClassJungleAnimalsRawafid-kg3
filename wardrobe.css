@@ -275,3 +275,12 @@
 .fitted-garment.wear-vest { background-image: url("assets/fitted-vest.webp"); }
 .fitted-garment.wear-jersey { background-image: url("assets/fitted-jersey.webp"); }
 .fitted-garment.wear-sweater { background-image: url("assets/fitted-sweater.webp"); }
+
+/* Jungle portrait anchors. Each coordinate is relative to the original 384 x 368 artwork.
+   These species were missing from the inherited pet wardrobe, leaving CSS lengths undefined. */
+.kitten-art:is([data-species="tiger"],[data-species="lion"],[data-species="leopard"],[data-species="giraffe"],[data-species="elephant"]){--brim-x:50%;--brim-y:23%;--brim-width:38%;--brim-angle:0deg;--ear-clip-x:68%;--ear-clip-y:17%;--ear-clip-width:12%;--ear-clip-angle:12deg;--ballcap-frame:.90;--sailor-frame:.95;--beret-frame:.95;--crown-frame:.91;--collar-x:50%;--collar-y:54%;--collar-width:26%;--collar-angle:0deg;--pendant-length:19%;--pendant-angle:0deg;--pin-x:55%;--pin-y:64%;--pin-angle:0deg;--scarf-direction:1}
+.kitten-art[data-species="tiger"]{--brim-x:54%;--brim-y:23%;--brim-width:43%;--ear-clip-x:74%;--ear-clip-y:14%;--ear-clip-width:12%;--collar-x:56%;--collar-y:53%;--collar-width:29%;--pendant-length:20%;--pin-x:64%;--pin-y:62%}
+.kitten-art[data-species="leopard"]{--brim-x:53%;--brim-y:23%;--brim-width:44%;--ear-clip-x:76%;--ear-clip-y:15%;--ear-clip-width:12%;--collar-x:56%;--collar-y:54%;--collar-width:28%;--pin-x:63%;--pin-y:64%}
+.kitten-art[data-species="lion"]{--brim-x:47%;--brim-y:17%;--brim-width:39%;--ear-clip-x:59%;--ear-clip-y:15%;--ear-clip-width:11%;--collar-x:48%;--collar-y:57%;--collar-width:31%;--pin-x:60%;--pin-y:65%}
+.kitten-art[data-species="giraffe"]{--brim-x:53%;--brim-y:16%;--brim-width:29%;--ear-clip-x:71%;--ear-clip-y:15%;--ear-clip-width:10%;--collar-x:52%;--collar-y:49%;--collar-width:18%;--pendant-length:16%;--pin-x:56%;--pin-y:65%}
+.kitten-art[data-species="elephant"]{--brim-x:51%;--brim-y:20%;--brim-width:40%;--ear-clip-x:79%;--ear-clip-y:20%;--ear-clip-width:12%;--collar-x:51%;--collar-y:67%;--collar-width:27%;--pendant-length:15%;--pin-x:65%;--pin-y:68%}
