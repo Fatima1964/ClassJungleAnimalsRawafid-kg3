@@ -122,11 +122,34 @@ function card(student) {
     btn('choose-pet',Club.petOf(student)?Club.species[Club.petOf(student)]+' · Change pet':'Choose an animal','','pet-choose-link',id+' aria-label="Choose an animal for '+name+'"')+
     moodPicker+wallet(student.points)+give+'</div></article>';
 }
+const dailyMissions=[['Elephant Parade','Everyone lines up quietly in a straight line.',10,'elephant'],['Quiet Monkeys','Listen without interrupting.',5,'monkey'],['Helpful Lions','Help classmates during activities.',10,'lion'],['Busy Zebras','Tidy the classroom together.',10,'zebra'],['Gentle Giraffes','Speak politely to everyone.',5,'giraffe'],['Tiger Team','Complete a group activity cooperatively.',15,'tiger'],['Happy Hippos','Share classroom materials.',5,'hippo'],['Jungle Guardians','Keep the classroom clean.',10,'leopard']];
 function expeditionTrail(c){
- const total=c.students.reduce((n,s)=>n+(Number(s.points)||0),0);
- const goals=[['First footprints',5],['River crossing',15],['Canopy camp',30],['Waterfall discovery',50],['Safari champions',100]];
- return '<section class="expedition-trail" aria-label="Classroom expedition milestones"><div class="trail-heading"><div><h2>Our jungle expedition</h2><p>Work together to reach the next landmark.</p></div><strong>'+total+' team points</strong></div><div class="trail-stops">'+goals.map(([name,goal],i)=>'<div class="trail-stop '+(total>=goal?'reached':'')+'"><span>'+ic(total>=goal?'check':'flag',22)+'</span><b>'+name+'</b><small>'+goal+' points</small></div>').join('')+'</div><p class="trail-note">Progress reflects current personal point balances, so spending points changes the trail.</p></section>';
+ const today=Club.day(), m=c.dailyMissions?.[today], history=Object.entries(c.dailyMissions||{}).filter(([d,v])=>v.done).sort((a,b)=>b[0].localeCompare(a[0]));
+ const options=dailyMissions.map((v,i)=>'<option value="'+i+'">'+escapeHtml(v[0])+'</option>').join('');
+ const setup='<div class="mission-setup"><label>Choose a mission<select id="mission-preset">'+options+'<option value="custom">Custom mission</option></select></label><label>Mission title<input id="mission-title" maxlength="80" value="'+escapeHtml(m?.title||dailyMissions[0][0])+'"></label><label>Class task<input id="mission-task" maxlength="240" value="'+escapeHtml(m?.task||dailyMissions[0][1])+'"></label><label>Class points<input id="mission-points" type="number" min="1" max="100" value="'+(m?.points||10)+'"></label>'+btn('mission-save','Set today’s mission','check','btn primary')+'</div>';
+ return '<section class="expedition-trail daily-mission '+(m?.done?'mission-done':'')+'"><div class="trail-heading"><div><h2>Daily Jungle Mission</h2><p>'+escapeHtml(todayLabel())+' · One class, one team</p></div><strong>'+ic('flag',20)+'</strong></div>'+
+ (m?'<div class="mission-display"><div><h3>'+escapeHtml(m.title)+'</h3><p>'+escapeHtml(m.task)+'</p><strong>Reward: '+m.points+' class paw points</strong></div>'+(m.done?'<span class="mission-success" role="status">'+ic('check',24)+' Mission accomplished!</span>':btn('mission-complete','Complete mission','check','btn primary'))+'</div>':'<p class="mission-empty">Choose today’s teamwork challenge before class begins.</p>')+
+ (!m?.done?'<details '+(!m?'open':'')+'><summary>Teacher: '+(m?'Edit mission':'Set today’s mission')+'</summary>'+setup+'</details>':'')+
+ '<details class="mission-journal"><summary>Expedition journal ('+history.length+')</summary>'+(history.length?history.map(([d,v])=>'<div class="mission-log"><span>'+escapeHtml(d)+'</span><b>'+escapeHtml(v.title)+'</b><span>+'+v.points+' points</span></div>').join(''):'<p>No completed missions yet.</p>')+'</details></section>';
 }
+async function changeDailyMission(action,classId){
+ const title=$('#mission-title')?.value.trim(),task=$('#mission-task')?.value.trim(),points=Number($('#mission-points')?.value);
+ if(action==='mission-save'&&(!title||!task||!Number.isInteger(points)||points<1||points>100)){notify('Enter a title, task and reward from 1 to 100 points.');return;}
+ if(action==='mission-complete'&&!confirm('Did the whole class complete today’s mission?'))return;
+ function commit(){
+  if(storageBlocked){notify('Classroom storage is unavailable.');return;}
+  const raw=localStorage.getItem(KEY),next=Club.readClassrooms(raw&&raw!==lastSaved?raw:JSON.stringify(data)),c=next.classes.find(v=>v.id===classId),day=Club.day();
+  if(!c)return;
+  c.dailyMissions??={};const m=c.dailyMissions[day];
+  if(m?.done){notify('Today’s mission is already complete.');return;}
+  if(action==='mission-save')c.dailyMissions[day]={title,task,points,done:false};
+  else {if(!m)return;m.done=true;c.points+=m.points;}
+  const serialized=JSON.stringify(next);localStorage.setItem(KEY,serialized);data=next;lastSaved=serialized;render();
+  notify(action==='mission-save'?'Today’s mission is ready!':'Mission accomplished! +'+m.points+' class paw points');
+ }
+ try{if(navigator.locks)await navigator.locks.request(KEY,commit);else commit();}catch{notify('Could not save the mission. Check browser storage.');}
+}
+document.addEventListener('change',e=>{if(e.target.id!=='mission-preset')return;const v=dailyMissions[Number(e.target.value)];$('#mission-title').value=v?.[0]||'';$('#mission-task').value=v?.[1]||'';$('#mission-points').value=v?.[2]||10;});
 function board(c){
  const list=c.students.filter(s=>filter==='all'||s.mood===Number(filter));
  return hero(c)+expeditionTrail(c)+'<section aria-labelledby="roster-heading"><div class="section-head"><div class="heading-count"><h2 id="roster-heading">Our explorers</h2><span class="count">'+c.students.length+'</span></div><div class="actions"><label class="select-wrap">'+ic('filter',17)+'<select id="mood-filter" aria-label="Filter pets by mood"><option value="all">All moods</option>'+Club.moods.map((m,i)=>'<option value="'+i+'" '+(filter===String(i)?'selected':'')+'>'+m.name+'</option>').join('')+'</select>'+ic('down',14)+'</label>'+btn('roster','Manage students','users','btn light')+'</div></div>'+
@@ -559,6 +582,7 @@ document.addEventListener('click',e=>{
  const el=e.target.closest('button[data-action]');if(!el||el.disabled)return;
  const a=el.dataset.action,id=el.dataset.id||'',s=findStudent(id),c=getClass();
  switch(a){
+ case 'mission-save':case 'mission-complete':void changeDailyMission(a,c.id);break;
  case 'board':case 'room':case 'shop':case 'noise':go(a);break;
  case 'choose-pet':case 'decor':case 'student':case 'roster':case 'classes':case 'new-class':case 'settings':case 'endday':case 'turn-setup':case 'edit':case 'remove-confirm':openModal(a,id);break;
  case 'close':closeModal();break;
