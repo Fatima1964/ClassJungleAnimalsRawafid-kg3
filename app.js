@@ -122,9 +122,14 @@ function card(student) {
     btn('choose-pet',Club.petOf(student)?Club.species[Club.petOf(student)]+' · Change pet':'Choose an animal','','pet-choose-link',id+' aria-label="Choose an animal for '+name+'"')+
     moodPicker+wallet(student.points)+give+'</div></article>';
 }
+function expeditionTrail(c){
+ const total=c.students.reduce((n,s)=>n+(Number(s.points)||0),0);
+ const goals=[['First footprints',5],['River crossing',15],['Canopy camp',30],['Waterfall discovery',50],['Safari champions',100]];
+ return '<section class="expedition-trail" aria-label="Classroom expedition milestones"><div class="trail-heading"><div><h2>Our jungle expedition</h2><p>Work together to reach the next landmark.</p></div><strong>'+total+' team points</strong></div><div class="trail-stops">'+goals.map(([name,goal],i)=>'<div class="trail-stop '+(total>=goal?'reached':'')+'"><span>'+ic(total>=goal?'check':'flag',22)+'</span><b>'+name+'</b><small>'+goal+' points</small></div>').join('')+'</div><p class="trail-note">Progress reflects current personal point balances, so spending points changes the trail.</p></section>';
+}
 function board(c){
  const list=c.students.filter(s=>filter==='all'||s.mood===Number(filter));
- return hero(c)+'<section aria-labelledby="roster-heading"><div class="section-head"><div class="heading-count"><h2 id="roster-heading">Our explorers</h2><span class="count">'+c.students.length+'</span></div><div class="actions"><label class="select-wrap">'+ic('filter',17)+'<select id="mood-filter" aria-label="Filter pets by mood"><option value="all">All moods</option>'+Club.moods.map((m,i)=>'<option value="'+i+'" '+(filter===String(i)?'selected':'')+'>'+m.name+'</option>').join('')+'</select>'+ic('down',14)+'</label>'+btn('roster','Manage students','users','btn light')+'</div></div>'+
+ return hero(c)+expeditionTrail(c)+'<section aria-labelledby="roster-heading"><div class="section-head"><div class="heading-count"><h2 id="roster-heading">Our explorers</h2><span class="count">'+c.students.length+'</span></div><div class="actions"><label class="select-wrap">'+ic('filter',17)+'<select id="mood-filter" aria-label="Filter pets by mood"><option value="all">All moods</option>'+Club.moods.map((m,i)=>'<option value="'+i+'" '+(filter===String(i)?'selected':'')+'>'+m.name+'</option>').join('')+'</select>'+ic('down',14)+'</label>'+btn('roster','Manage students','users','btn light')+'</div></div>'+
  (list.length?'<div class="cards">'+list.map(card).join('')+'</div>':'<div class="empty"><h3>'+(c.students.length?'No pets in this mood':'Meet your first class pet')+'</h3><p>'+(c.students.length?'Choose another mood to see more pets.':'Add your students so each one can choose a pet.')+'</p>'+btn(c.students.length?'clear-filter':'roster',c.students.length?'Show all pets':'Add students','plus','btn light')+'</div>')+'</section>'+
  '<div class="board-foot"><div class="class-points"><span class="coin">'+ic('paw',20)+'</span><div><b>Class paw points</b><span>For food to share with every pet</span></div><strong>'+c.points+'</strong>'+classAwardButton(c)+btn('food-shop','Food pantry','food','btn light')+'</div><div class="foot-actions">'+btn('fullscreen',projectLabel(),'full','btn quiet')+btn('endday',c.lastDay===Club.day()?'Day summary':'End school day','flag','btn light')+'</div></div>';
 }
@@ -185,7 +190,7 @@ function room(c){
  const jumpDelay=visit?visit.jumpAt-performance.now():0;
  const backToShop=visit?btn('kitten-shop','Back to shop','gift','btn light'):'';
  const tools=turns&&visit?'<span id="turn-time" aria-label="Shopping time left"></span>'+btn('turn-done','Finish turn','check','btn light'):btn('decor','Room toys','palette','btn light')+btn('food-shop','Food pantry','food','btn primary');
- return '<section><div class="page-head"><div><div class="context">'+ic('school',17)+escapeHtml(c.name)+'</div><h1>Jungle room</h1><p>Visit a pet or share a meal with the whole group.</p></div><div class="actions">'+backToShop+tools+'</div></div>'+
+ return '<section><div class="page-head"><div><div class="context">'+ic('school',17)+escapeHtml(c.name)+'</div><h1>Wildlife sanctuary</h1><p>Visit a pet or share a meal with the whole group.</p></div><div class="actions">'+backToShop+tools+'</div></div>'+
  '<div class="room-stage room-'+mood.tone+(full?' full-room':'')+'"><picture><source media="(max-width:650px)" srcset="assets/room-mobile.webp"><img class="room-bg" src="assets/room.webp" alt="A sunlit jungle clearing framed by vines and tropical leaves, with a waterfall beyond the trees."></picture><div class="room-glow"></div><div class="room-status">'+ic(mood.icon,17)+mood.name+'</div>'+
  c.placed.map(id=>'<img class="room-decor decor-'+id+'" alt="'+Club.items.find(x=>x.id===id).name+'" src="assets/decor-'+id+'.webp">').join('')+
  group.map((s,i)=>{
@@ -235,7 +240,7 @@ function shop(c){
   const isFood=shopKind==='food', s=findStudent(shopId)||c.students[0];
   if(s)shopId=s.id;
   const selected=turns&&findStudent(turns.id);
-  const header='<div class="page-head"><div><div class="context">'+ic('school',17)+escapeHtml(c.name)+'</div><h1>Reward shop</h1><p>Personal points buy clothes and accessories. Class points buy food for everyone.</p></div>'+(!turns&&c.students.length?btn('turn-setup','Take turns','clock','btn light'):'')+'</div>';
+  const header='<div class="page-head"><div><div class="context">'+ic('school',17)+escapeHtml(c.name)+'</div><h1>Safari trading post</h1><p>Personal points buy clothes and accessories. Class points buy food for everyone.</p></div>'+(!turns&&c.students.length?btn('turn-setup','Take turns','clock','btn light'):'')+'</div>';
   const turnBar=turns?'<div class="turnbar">'+ic('clock')+'<b>'+(selected?escapeHtml(selected.name)+'’s turn':'Choose a student for the next turn')+'</b>'+(selected?'<span id="turn-time"></span>'+btn('turn-done','Finish turn','check','btn light'):'')+btn('stop-turns','End turns','x','btn quiet')+'</div>':'';
   if(turns&&!selected)return header+turnBar+'<div class="turn-grid">'+c.students.map(v=>btn('turn-choose',kitten(v)+'<b>'+escapeHtml(v.name)+'</b>'+(turns.done.includes(v.id)?'<small>Turn finished</small>':''),'','turn-choice','data-id="'+v.id+'" '+(turns.done.includes(v.id)?'disabled':''))).join('')+'</div>';
   const chooser=!isFood&&s&&!turns?'<label class="select-wrap recipient-picker"><span>Dress</span><select id="shop-kitten" aria-label="Choose a student to dress their pet">'+c.students.map(v=>'<option value="'+v.id+'" '+(v.id===s.id?'selected':'')+'>'+escapeHtml(v.name)+'</option>').join('')+'</select>'+ic('down',14)+'</label>':'';
