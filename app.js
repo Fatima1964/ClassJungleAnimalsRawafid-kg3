@@ -80,7 +80,7 @@ function classAwardButton(c) {
 }
 function focusAttr(action,id){const matches=[...document.querySelectorAll('[data-action="'+action+'"]')];(id?matches.find(b=>b.dataset.id===id):matches[0])?.focus({preventScroll:true});}
 function nav(){
- $('#nav').innerHTML=[['board','Class board','board'],['room','Jungle room','home'],['shop','Reward shop','gift'],['noise','Noise monitor','sound']].map(([v,n,i])=>btn(v,n,i,'nav-btn '+(v===view?'active':''),v===view?'aria-current="page"':'')).join('');
+ $('#nav').innerHTML=[['board','Explorer camp','board'],['room','Wildlife sanctuary','home'],['shop','Safari supplies','gift'],['noise','Quiet jungle','sound']].map(([v,n,i])=>btn(v,n,i,'nav-btn '+(v===view?'active':''),v===view?'aria-current="page"':'')).join('');
  $('#tools').innerHTML=btn('classes','<span>'+escapeHtml(getClass().name)+'</span>'+ic('down',15),'school','class-switch','aria-label="Switch classroom, '+escapeHtml(getClass().name)+'"')+round('settings','Classroom settings','settings');
 }
 function go(v){
@@ -92,17 +92,17 @@ function go(v){
 }
 function hero(c) {
   const chosenPets=c.students.filter(Club.petOf);
-  const featured=chosenPets.length && !c.demo ? chosenPets : [{species:'lion',coat:0},{species:'giraffe',coat:0}];
+  const featured=[{species:'lion',coat:0},{species:'giraffe',coat:0}];
   const roomArt = featured.slice(0,2).map((student,index) =>
     '<div class="hero-pet hp-'+index+'">'+kitten(student)+'</div>'
   ).join('');
   const action = c.demo
-    ? btn('new-class','Set up my class','users','btn primary')
-    : btn('room','Visit jungle room','home','btn primary');
-  const intro = c.demo ? 'Pick your jungle animal. Earn points for its outfit. Help your friends feed the animals.' : 'Choose an animal on each student’s card. Award points for effort and teamwork.';
+    ? btn('new-class','Set up my expedition','users','btn primary')
+    : btn('room','Enter the jungle','home','btn primary');
+  const intro = c.demo ? 'Explore, learn and care for your jungle friends.' : 'Explore, learn and care for your jungle friends.';
   return '<section class="hero"><div class="hero-art" aria-hidden="true"><div class="hero-image"></div>'+roomArt+'</div>'+
     '<div class="hero-content"><div class="date">'+ic('sun',18)+escapeHtml(todayLabel())+'</div>'+
-    '<h1>Our class jungle</h1><p>'+intro+'</p>'+action+'</div></section>';
+    '<span class="expedition-label">KG3 • Safari expedition</span><h1>Welcome, Jungle Explorers!</h1><p>'+intro+'</p>'+action+'</div></section>';
 }
 function card(student) {
   const name = escapeHtml(student.name);
@@ -124,7 +124,7 @@ function card(student) {
 }
 function board(c){
  const list=c.students.filter(s=>filter==='all'||s.mood===Number(filter));
- return hero(c)+'<section aria-labelledby="roster-heading"><div class="section-head"><div class="heading-count"><h2 id="roster-heading">Class pets</h2><span class="count">'+c.students.length+'</span></div><div class="actions"><label class="select-wrap">'+ic('filter',17)+'<select id="mood-filter" aria-label="Filter pets by mood"><option value="all">All moods</option>'+Club.moods.map((m,i)=>'<option value="'+i+'" '+(filter===String(i)?'selected':'')+'>'+m.name+'</option>').join('')+'</select>'+ic('down',14)+'</label>'+btn('roster','Manage students','users','btn light')+'</div></div>'+
+ return hero(c)+'<section aria-labelledby="roster-heading"><div class="section-head"><div class="heading-count"><h2 id="roster-heading">Our explorers</h2><span class="count">'+c.students.length+'</span></div><div class="actions"><label class="select-wrap">'+ic('filter',17)+'<select id="mood-filter" aria-label="Filter pets by mood"><option value="all">All moods</option>'+Club.moods.map((m,i)=>'<option value="'+i+'" '+(filter===String(i)?'selected':'')+'>'+m.name+'</option>').join('')+'</select>'+ic('down',14)+'</label>'+btn('roster','Manage students','users','btn light')+'</div></div>'+
  (list.length?'<div class="cards">'+list.map(card).join('')+'</div>':'<div class="empty"><h3>'+(c.students.length?'No pets in this mood':'Meet your first class pet')+'</h3><p>'+(c.students.length?'Choose another mood to see more pets.':'Add your students so each one can choose a pet.')+'</p>'+btn(c.students.length?'clear-filter':'roster',c.students.length?'Show all pets':'Add students','plus','btn light')+'</div>')+'</section>'+
  '<div class="board-foot"><div class="class-points"><span class="coin">'+ic('paw',20)+'</span><div><b>Class paw points</b><span>For food to share with every pet</span></div><strong>'+c.points+'</strong>'+classAwardButton(c)+btn('food-shop','Food pantry','food','btn light')+'</div><div class="foot-actions">'+btn('fullscreen',projectLabel(),'full','btn quiet')+btn('endday',c.lastDay===Club.day()?'Day summary':'End school day','flag','btn light')+'</div></div>';
 }
