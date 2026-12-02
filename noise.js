@@ -9,7 +9,7 @@ const NoiseMeter = (() => {
   let nextReminder=0, listenAgain=0;
   let shhVisible=false;
   const calmDescription='A girl and a boy smile with a little monkey sitting between them.';
-  const sadDescription='The children look sad beside their jungle monkey.';
+  const sadDescription='The children and their jungle monkey look sad.';
   const liveUrl=new URL('#noise', location.href).href;
   const preferences=c=>c.noise || {stage:'silent',targets:{}};
   const currentStage=c=>Club.stages.find(stage=>stage.id===preferences(c).stage)||Club.stages[0];
@@ -235,7 +235,7 @@ const NoiseMeter = (() => {
     const stageOptions=Club.stages.map(stage=>'<option value="'+stage.id+'" '+(stage.id===chosen.id?'selected':'')+'>'+stage.name+'</option>').join('');
     const keepSettingsOpen=document.querySelector('#voice-adjustment')?.open;
     return `<section class="noise-page">
-      <div class="page-head"><div><div class="context">${ic('school',17)}${escapeHtml(c.name)}</div><h1>Noise monitor</h1></div>
+      <div class="page-head"><div><div class="context">${ic('school',17)}${escapeHtml(c.name)}</div><h1>Quiet Jungle</h1></div>
         ${btn('fullscreen',projectLabel(),'full','btn light')}</div>
       <div class="monitor-setup">
         <div class="stage-field"><span id="lesson-stage-label">Lesson stage</span>
@@ -252,7 +252,7 @@ const NoiseMeter = (() => {
             <img class="listening-pose girl-pose calm-pose" src="assets/monitor-girl-calm.webp?v=2" alt="" draggable="false">
             <img class="listening-pose girl-pose sad-pose" src="assets/monitor-girl-sad.webp?v=2" alt="" draggable="false">
             <img class="listening-pose kitten-pose calm-pose" src="assets/pet-monkey.webp" alt="" draggable="false">
-            <img class="listening-pose kitten-pose sad-pose" src="assets/pet-monkey.webp" alt="" draggable="false">
+            <img class="listening-pose kitten-pose sad-pose" src="assets/monitor-monkey-sad.svg" alt="" draggable="false">
             <img class="listening-pose boy-pose calm-pose" src="assets/monitor-child-calm.webp?v=2" alt="" draggable="false">
             <img class="listening-pose boy-pose sad-pose" src="assets/monitor-child-sad.webp?v=2" alt="" draggable="false">
           </div>
