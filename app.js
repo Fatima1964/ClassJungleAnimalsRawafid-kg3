@@ -101,7 +101,7 @@ function hero(c) {
     : btn('room','Enter the jungle','home','btn primary');
   const intro = c.demo ? 'Explore, learn and care for your jungle friends.' : 'Explore, learn and care for your jungle friends.';
   return '<section class="hero"><div class="hero-art" aria-hidden="true"><div class="hero-image"></div>'+roomArt+'</div>'+
-    '<div class="hero-content"><div class="date">'+ic('sun',18)+escapeHtml(todayLabel())+'</div>'+
+    '<canvas class="jungle-ani-canvas" aria-hidden="true"></canvas><button type="button" class="jungle-ani-toggle" data-jungle-motion aria-pressed="false">Pause scenery</button><div class="hero-content"><div class="date">'+ic('sun',18)+escapeHtml(todayLabel())+'</div>'+
     '<span class="expedition-label">KG3 • Safari expedition</span><h1>Welcome, Jungle Explorers!</h1><p>'+intro+'</p>'+action+'</div></section>';
 }
 function card(student) {
@@ -146,6 +146,7 @@ async function changeDailyMission(action,classId){
   else {if(!m)return;m.done=true;c.points+=m.points;}
   const serialized=JSON.stringify(next);localStorage.setItem(KEY,serialized);data=next;lastSaved=serialized;render();
   notify(action==='mission-save'?'Today’s mission is ready!':'Mission accomplished! +'+m.points+' class paw points');
+  if(action==='mission-complete')window.JungleAni?.celebrate(m.points);
  }
  try{if(navigator.locks)await navigator.locks.request(KEY,commit);else commit();}catch{notify('Could not save the mission. Check browser storage.');}
 }
@@ -280,6 +281,7 @@ function render(){
  '<footer><span>'+ic('paw',15)+'KG3 Jungle Animals</span><button data-action="classes">'+escapeHtml(c.name)+(c.demo?' · Demo class':'')+'</button></footer>';
  if(view==='shop' && document.body.classList.contains('projector'))$('#content').insertAdjacentHTML('afterbegin',btn('fullscreen','Exit projector','full','btn quiet'));
  if(view==='noise')NoiseMeter.paint();
+ window.JungleAni?.mount();
  updateTurnClock();
 }
 const dlg=$('#dialog');

@@ -1,0 +1,1 @@
+Selected motion helpers adapted from https://github.com/alexgreensh/anidoodle at 4ae27d2c281fcfd01bce87ab13dc5ad4df81a795. This is not the full interactive host or rendering engine. Changes: removed TypeScript types and exposed browser helpers. Jungle-specific scene renderer is original code.
